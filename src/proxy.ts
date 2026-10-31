@@ -15,7 +15,8 @@ export default auth((req) => {
     path.startsWith("/api/dialer") || path === "/api/twilio/token";
   const isProtectedPage =
     (path.startsWith("/dialer") && path !== "/dialer/login") ||
-    path.startsWith("/dashboard");
+    path.startsWith("/dashboard") ||
+    path.startsWith("/agency");
 
   if ((isApi || isProtectedPage) && !isLoggedIn) {
     if (isApi) {
@@ -36,6 +37,7 @@ export const config = {
   matcher: [
     "/dialer/:path*",
     "/dashboard/:path*",
+    "/agency/:path*",
     "/api/dialer/:path*",
     "/api/twilio/token",
   ],
