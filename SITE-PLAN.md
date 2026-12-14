@@ -23,7 +23,7 @@ blog listicles and guides.
 
 **Where they are weak, and where we win:**
 - Outrank's roofing page uses a **bedding company** as its case study. We have a
-  **real roofer (Roof King Bristol)** and a **real Netherlands roofer (Via Dak)**.
+  **real roofer (Roof King Bristol)** and a **real Netherlands roofer (Wia Dakbeheer)**.
   Our proof matches the page; theirs does not.
 - Big agencies talk about "growth marketing". Trades want *"more calls from
   Google"*. Plain language + real local proof beats them.
@@ -68,15 +68,15 @@ extension (its DR/DA columns hadn't loaded during this pass).
   /services/google-ads              Search, Smart and Performance Max campaigns
   /services/web-design              Websites (incl. custom booking builds, e.g. iCabbi)
   /services/google-business-profile GBP setup + management
-  /services/social-media            Social media management (Vow Clinic)
+  /services/social-media            Social media management (WoW Clinic)
 
 (No location pages — decision 15 Dec: national focus. Bristol appears only as
 the business address: footer NAP, About, Contact, LocalBusiness schema.)
 
 /sectors                            Hub — the NATIONAL SEO layer
-  /sectors/roofing                  "SEO for roofers"            ← Roof King, Via Dak
+  /sectors/roofing                  "SEO for roofers"            ← Roof King, Wia Dakbeheer
   /sectors/taxi-private-hire        "SEO for taxi companies"     ← Z Cars Bristol
-  /sectors/clinics-aesthetics       "marketing for clinics"      ← Vow Clinic
+  /sectors/clinics-aesthetics       "marketing for clinics"      ← WoW Clinic
   /sectors/trades                   "SEO for tradesmen" (plumbers, electricians,
                                     builders: sections on one strong page,
                                     split out later only if each earns traffic)
@@ -85,8 +85,8 @@ the business address: footer NAP, About, Contact, LocalBusiness schema.)
 /work                               Portfolio hub
   /work/roof-king-bristol           Case study: Smart campaign + SEO, GSC screenshots
   /work/z-cars-bristol              Revamp + custom iCabbi web booker + Search ads
-  /work/via-dak                     NL roofing: on-page SEO, ads, GBP
-  /work/vow-clinic                  Social media
+  /work/wia-dakbeheer                     NL roofing: on-page SEO, ads, GBP
+  /work/wow-clinic                  Social media (Instagram @wowclinicwellsroad — no website)
 /reviews                            Real Google Business Profile reviews
 /pricing                            Packages from £X pm (Outrank shows prices; it converts)
 /blog                               + /blog/[slug], /blog/category/[cat]
@@ -112,7 +112,7 @@ sector page. Breadcrumbs + schema on all.
 | GSC screenshots | Client GSC accounts in your Chrome | **Get each client's OK first** (it's their data). Crop to the graph + date range. |
 | Ads results | Google Ads accounts | Same. Show CTR, leads, cost per lead. |
 | Reviews | Your Google Business Profile | **Verbatim, real names, linked to GBP.** No edits, no invented ones (CMA/ASA risk). No star `Review` schema on your own business — Google ignores self-serving review markup. |
-| Client names/logos | Roof King, Z Cars, Via Dak, Vow Clinic | Permission line in an email is enough. |
+| Client names/logos | Roof King, Z Cars, Wia Dakbeheer, WoW Clinic | Permission line in an email is enough. |
 | sfshoppers.co.uk | Not started | **Not a case study yet.** Add when there's a result. |
 
 Remove any remaining placeholder/fabricated stats, reviews or testimonials in
@@ -204,13 +204,11 @@ Pro, or Cloudflare Pages / Netlify.
 
 ---
 
-## 7. What I need from you
+## 7. Still open
 
-1. **Go-ahead to use your Chrome** for GSC + the SEO extension (tell me its
-   exact name — I couldn't match "Lancashire AEO" to a known extension).
-2. **Client permission** to show names + screenshots (Roof King, Z Cars, Via
-   Dak, Vow Clinic).
+1. ~~Chrome + extension~~ — done (Rank SEO, AEO & GEO).
+2. ~~Client permission~~ — owner confirmed, 15 Dec.
 3. **Decision:** keep or delete the `/agency` dashboard.
-4. **Services to drop?** The site currently also sells UI/UX & branding and
-   SaaS development. If you don't sell them now, they go.
-5. **Your prices**, if you want a pricing page.
+4. **Services to drop?** UI/UX & branding and SaaS development.
+5. **Your prices**, for the pricing page.
+6. **What erallyn.co.uk is** (business type) for its case study.

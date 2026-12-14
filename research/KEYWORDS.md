@@ -70,6 +70,6 @@ Google's AI Overview. Nobody shows a real Search Console screenshot.
 | **roofkingbristol.co.uk** | 1,020 | 479K | 35.8 | ✅ Growth story; mostly branded clicks, non-brand impressions rising (roofers bristol 11.6K impr.) |
 | shopfrontsinlondon.co.uk | 0 | 575 | 65.2 | ⏳ Started Nov 2026 — too early |
 | concretecontractorstxlubbock.com | 25 | 26.4K | 50.4 | ❌ Declining — leave out |
-| Z Cars, Via Dak, Vow Clinic | — | — | — | Not in this GSC account; use site screenshots + Ads results |
+| Z Cars, Wia Dakbeheer, WoW Clinic | — | — | — | Not in this GSC account; use site screenshots + Ads results |
 
 Screenshots: `research/screenshots/`.
