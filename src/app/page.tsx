@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Megaphone, MapPinned, MessageCircle, PanelsTopLeft, Store } from "lucide-react";
@@ -11,6 +12,7 @@ import WorkMap from "@/components/map/WorkMap";
 import { addOns, faqs, pricing, rating, reviews, team, work } from "@/config/agency";
 import { services } from "@/config/services";
 
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /** What each service moves, in Google's own three terms. */
 const serviceKey: Record<string, { icon: typeof Store; moves: string }> = {
