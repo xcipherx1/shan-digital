@@ -46,3 +46,6 @@ next-env.d.ts
 
 # Local-only archive of deleted dashboards (contains client PII)
 /archive/
+
+# Competitor research stays local; this repo is public
+/research/

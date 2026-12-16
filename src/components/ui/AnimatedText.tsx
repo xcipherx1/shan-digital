@@ -7,8 +7,6 @@ type Props = {
   /** Plain text. Wrap words in **double asterisks** to highlight them. */
   text: string;
   className?: string;
-  /** Highlight treatment: lime text (dark sections) or marker pen (light). */
-  highlight?: "lime" | "marker";
   as?: "p" | "h2" | "h3" | "span";
 };
 
@@ -48,7 +46,6 @@ function tokenize(text: string): Token[] {
 export default function AnimatedText({
   text,
   className = "",
-  highlight = "lime",
   as: Tag = "p",
 }: Props) {
   const root = useRef<HTMLElement>(null);
@@ -60,7 +57,7 @@ export default function AnimatedText({
       mm.add(MOTION_OK, () => {
         gsap.fromTo(
           root.current!.querySelectorAll("[data-word]"),
-          { opacity: 0.15 },
+          { opacity: 0.2 },
           {
             opacity: 1,
             stagger: 0.04,
@@ -86,10 +83,7 @@ export default function AnimatedText({
           key={i}
           data-word
           className={
-            t.hot
-              ? highlight === "lime"
-                ? "text-lime"
-                : "rounded-sm bg-lime/90 box-decoration-clone px-1 text-coal"
+            t.hot ? "bg-[linear-gradient(transparent_14%,var(--lime)_14%_90%,transparent_90%)] box-decoration-clone -mx-[0.1em] px-[0.1em] text-black"
               : undefined
           }
         >

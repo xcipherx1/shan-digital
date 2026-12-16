@@ -1,67 +1,45 @@
+import Premium from "@/components/motion/Premium";
 import type { Metadata } from "next";
-import { Syne, Space_Grotesk, Newsreader } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import { site } from "@/config/site";
 import "./globals.css";
 
-const syne = Syne({
-  variable: "--font-syne",
+/** One variable family; its width axis does the work a second display face used to. */
+const mona = Mona_Sans({
+  variable: "--font-mona",
+  axes: ["wdth"],
   subsets: ["latin"],
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["italic", "normal"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · Local SEO & Growth Systems, Bristol UK`,
-    template: `%s · ${site.name}`,
+    default: "Local SEO Agency UK · Websites, Google Maps & Ads | Shan Digital",
+    template: "%s | Shan Digital",
   },
-  description: site.description,
-  keywords: [
-    "Local SEO Bristol",
-    "Local SEO agency UK",
-    "web design Bristol",
-    "SaaS development Bristol",
-    "UI UX branding agency",
-    "Google Business Profile optimisation",
-  ],
+  description:
+    "UK local SEO agency for trades and local businesses. Websites from £1,000, local SEO and Google Business Profile management from £299 a month (+ VAT). Rated 5.0 on Google.",
   openGraph: {
     type: "website",
     locale: "en_GB",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} · Local SEO & Growth Systems`,
-    description: site.description,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: `${site.name} · Local SEO & Growth Systems`,
-    description: site.description,
-  },
+  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
 };
 
 const businessJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": `${site.url}/#business`,
   name: site.name,
-  description: site.description,
-  email: site.email,
   url: site.url,
-  foundingDate: String(site.founded),
+  email: site.email,
+  telephone: site.phoneHref,
+  priceRange: "££",
+  image: `${site.url}/team/founder-b.webp`,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.street,
@@ -69,15 +47,19 @@ const businessJsonLd = {
     postalCode: site.address.postcode,
     addressCountry: "GB",
   },
-  areaServed: "United Kingdom",
-  knowsAbout: [
-    "Local SEO",
-    "UI/UX Design",
-    "Branding",
-    "SaaS Development",
-    "Web Design",
+  areaServed: [
+    { "@type": "Country", name: "United Kingdom" },
+    { "@type": "Country", name: "Netherlands" },
   ],
+  hasMap: site.address.mapUrl,
+  sameAs: site.social.filter((s) => s.href.startsWith("https://")).map((s) => s.href),
+  founder: { "@type": "Person", name: "Syed Attique", jobTitle: "Founder" },
+  employee: [{ "@type": "Person", name: "Syed Uzair", jobTitle: "Co-founder" }],
+  knowsAbout: ["Local SEO", "Google Business Profile", "Google Ads", "Web design", "Social media management"],
 };
+
+/** Runs before first paint, so nobody sees the wrong theme flash. */
+const themeScript = `(()=>{let t;try{t=localStorage.getItem("theme")}catch{}document.documentElement.dataset.theme=t==="dark"||t==="light"?t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"})()`;
 
 export default function RootLayout({
   children,
@@ -87,13 +69,16 @@ export default function RootLayout({
   return (
     <html
       lang="en-GB"
-      className={`${syne.variable} ${spaceGrotesk.variable} ${newsreader.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${mona.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }}
         />
+        <Premium />
         {children}
       </body>
     </html>

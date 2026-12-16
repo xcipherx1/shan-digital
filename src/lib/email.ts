@@ -97,7 +97,7 @@ export function leadConfirmationEmail(lead: Lead) {
       <p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#9da3b4;">
         ${
           isAudit
-            ? `Expect your personalised audit within <strong style="color:#c9f73a;">2 working days</strong> — including the exact fixes we'd prioritise first.`
+            ? `Expect your personalised audit within <strong style="color:#c9f73a;">1 working day</strong> — including the exact fixes we'd prioritise first.`
             : `In the meantime, jot down your biggest growth frustration — that's where we'll start.`
         }
       </p>
