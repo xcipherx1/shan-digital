@@ -8,6 +8,9 @@ import { site } from "@/config/site";
 import { work } from "@/config/agency";
 import { sectorBySlug } from "@/config/sectors";
 import { services } from "@/config/services";
+import ServiceDemo from "@/components/demos/ServiceDemo";
+
+const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -49,31 +52,32 @@ export default async function ServicePage({ params }: Props) {
         crumbs={[{ name: "Services", href: "/services" }, { name: s.name, href: `/services/${s.slug}` }]}
         query={s.query}
         title={s.h1}
+        aside={<ServiceDemo slug={s.slug} />}
         answer={<p>{s.answer}</p>}
       />
       <SearchStrip terms={s.searches} />
       <Statement text={s.statement} />
-      <Section title="What you get" lede={s.forWho}>
+      <Section title={`What our ${s.kw} includes`} lede={s.forWho}>
         <FeatureGrid items={s.includes} cols={s.includes.length % 4 === 0 ? 4 : 3} />
       </Section>
-      <Section tone="surface" title={`${s.name}, explained properly`}>
+      <Section tone="surface" title={`How ${s.kw} works`}>
         <Guide items={s.explainer} />
       </Section>
-      <Section title="How we run it">
+      <Section title={`Our ${s.kw} process`}>
         <ProcessStack items={s.steps} />
       </Section>
       {cases.length > 0 && (
-        <Section tone="surface" title="Where we've done it" more={{ href: "/work", label: "All case studies" }}>
+        <Section tone="surface" title={`${cap(s.kw)} case studies`} more={{ href: "/work", label: "All case studies" }}>
           <WorkCards items={cases} />
         </Section>
       )}
-      <Section title={`${s.name} questions`}>
+      <Section title={`${cap(s.kw)} FAQs`}>
         <FaqList items={s.faqs} />
       </Section>
-      <Section title="Works well with">
+      <Section title="Related services">
         <RowList rows={others.map((o) => ({ title: o.name, body: o.forWho, meta: o.price, href: `/services/${o.slug}` }))} />
         <div className="mt-12">
-          <p className="mb-4">{s.name} for your sector</p>
+          <h3 className="mb-4 text-xl font-bold">{cap(s.kw)} by industry</h3>
           <TextLinks links={sectorLinks.map((x) => ({ label: x.name, href: `/sectors/${x.slug}` }))} />
         </div>
       </Section>

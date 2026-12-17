@@ -20,20 +20,20 @@ export default function ServicesPage() {
       <PageHero
         crumbs={[{ name: "Services", href: "/services" }]}
         query="local seo and website services"
-        title="Everything you need to be found on Google"
+        title="Local SEO, web design and Google Ads services"
         answer="Five services, one goal: more calls and bookings from local search. Most clients start with a website and our monthly local SEO plan, then add Google Ads or social once the foundations are earning."
       />
-      <Section title="Pick what you need">
+      <Section title="Our digital marketing services">
         <RowList rows={services.map((s) => ({ title: s.name, body: s.answer.split(". ")[0] + ".", meta: s.price, href: `/services/${s.slug}` }))} />
       </Section>
       <Statement
         text="The website gives Google **something worth ranking.** The profile puts you on the map. SEO builds the calls you don't pay per click for, and ads **fill the gap until it does.**"
       />
-      <Section title="From audit to growth">
+      <Section title="How our local SEO process works">
         <ProcessStack />
       </Section>
       <VelocityText />
-      <Section title="What it costs" more={{ href: "/pricing", label: "Full pricing" }}>
+      <Section title="Website, SEO and Google Ads prices" more={{ href: "/pricing", label: "Full pricing" }}>
         <PricingCards plans={pricing} />
       </Section>
       <AuditBand />

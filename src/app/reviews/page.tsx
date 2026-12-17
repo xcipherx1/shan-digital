@@ -18,7 +18,7 @@ export default function ReviewsPage() {
       <PageHero
         crumbs={[{ name: "Reviews", href: "/reviews" }]}
         query="shan digital marketing reviews"
-        title={`Rated ${rating.score} on Google`}
+        title={`Shan Digital reviews: ${rating.score} on Google`}
         answer={
           <p>
             Shan Digital Marketing is rated {rating.score} from {rating.count} Google reviews. Every written review is below, word for word, as it appears on
@@ -34,7 +34,7 @@ export default function ReviewsPage() {
         <ReviewGrid items={reviews} />
       </Section>
       <VelocityText />
-      <Section title="What they're talking about" more={{ href: "/work", label: "All case studies" }}>
+      <Section title="What clients mention most" more={{ href: "/work", label: "All case studies" }}>
         <WorkCards items={work.slice(0, 2)} />
       </Section>
       <AuditBand />

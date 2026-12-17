@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { leadSchema } from "@/lib/validation";
+import { leadEmail, leadSchema } from "@/lib/validation";
 import { leadConfirmationEmail, leadNotificationEmail } from "@/lib/email";
 import { site } from "@/config/site";
 
@@ -50,15 +50,15 @@ export async function POST(req: Request) {
   }
 
   const resend = new Resend(apiKey);
+  const email = leadEmail(lead);
   const notification = leadNotificationEmail(lead);
-  const confirmation = leadConfirmationEmail(lead);
 
   // The agency notification is the critical email; the visitor
   // confirmation is best-effort and must not fail the request.
   const { error } = await resend.emails.send({
     from,
     to,
-    replyTo: lead.email,
+    ...(email ? { replyTo: email } : {}),
     subject: notification.subject,
     html: notification.html,
   });
@@ -77,10 +77,12 @@ export async function POST(req: Request) {
     );
   }
 
-  try {
+  // Phone-only leads get a call, not an email.
+  if (email) try {
+    const confirmation = leadConfirmationEmail(lead);
     await resend.emails.send({
       from,
-      to: lead.email,
+      to: email,
       subject: confirmation.subject,
       html: confirmation.html,
     });

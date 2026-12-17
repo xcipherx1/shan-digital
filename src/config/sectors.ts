@@ -11,6 +11,8 @@ export type Sector = {
   title: string;
   description: string;
   h1: string;
+  /** Who it's for, as searched ("roofers"), used in the H2s. */
+  kw: string;
   answer: string;
   /** What's different about winning search in this sector. */
   problems: readonly { name: string; body: string }[];
@@ -27,6 +29,7 @@ export type Sector = {
 export const sectors: readonly Sector[] = [
   {
     slug: "roofing",
+    kw: "roofers",
     query: "seo for roofers",
     name: "Roofers",
     line: "Roof repairs and new roofs are searched in a hurry. We make sure you're the number they ring.",
@@ -73,6 +76,7 @@ export const sectors: readonly Sector[] = [
   },
   {
     slug: "taxi-private-hire",
+    kw: "taxi firms",
     query: "taxi website with online booking",
     name: "Taxi & private hire",
     line: "Sites that take bookings, not just calls. We connect your dispatch system directly to your website.",
@@ -120,6 +124,7 @@ export const sectors: readonly Sector[] = [
   },
   {
     slug: "clinics-aesthetics",
+    kw: "aesthetics clinics",
     query: "marketing for aesthetics clinics",
     name: "Clinics & aesthetics",
     line: "Treatments sell on trust and on Instagram. We run both the feed and the search.",
@@ -162,6 +167,7 @@ export const sectors: readonly Sector[] = [
   },
   {
     slug: "trades",
+    kw: "tradesmen",
     query: "seo for tradesmen",
     name: "Trades & home services",
     line: "Plumbers, electricians, builders, driving schools. Local intent, high value, won on the map.",
@@ -217,6 +223,7 @@ export const sectors: readonly Sector[] = [
   },
   {
     slug: "ecommerce",
+    kw: "small online shops",
     query: "ecommerce seo for small brands",
     name: "Shops & ecommerce",
     line: "Product pages that rank and stores that load fast. We built and grew our own to prove it.",

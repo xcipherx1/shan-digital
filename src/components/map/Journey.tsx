@@ -135,7 +135,7 @@ export default function Journey() {
         <section className="mx-auto flex min-h-[108svh] max-w-[1440px] flex-col px-5 pb-8 pt-28 md:px-10 lg:min-h-[100svh] lg:justify-center lg:pt-32">
           <div className="pointer-events-auto max-w-[620px] lg:max-w-[430px] xl:max-w-[620px]">
             <h1 className="font-display text-[clamp(2.4rem,4.7vw,4.75rem)] font-bold leading-[0.98] tracking-[-0.035em] text-balance">
-              Local SEO that puts UK trades on the map
+              Local SEO agency putting UK trades on the map
             </h1>
             <p className="mt-4 max-w-[42ch] text-[1.0625rem] font-medium leading-normal lg:mt-5 lg:text-xl lg:leading-relaxed">
               Each number is where one business ranks when somebody searches from that street.{" "}

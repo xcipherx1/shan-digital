@@ -47,7 +47,7 @@ export default async function CaseStudyPage({ params }: Props) {
       <PageHero
         crumbs={[{ name: "Work", href: "/work" }, { name: w.client, href: `/work/${w.slug}` }]}
         query={w.search ?? w.client.toLowerCase()}
-        title={w.client}
+        title={`${w.client} case study`}
         answer={<p>{w.outcome}</p>}
         aside={
           <div>
@@ -59,7 +59,7 @@ export default async function CaseStudyPage({ params }: Props) {
         }
       />
       <SearchStrip terms={[...(w.search ? [w.search] : []), ...(sector?.searches ?? [])]} />
-      <Section tone="surface" title="Start to finish">
+      <Section tone="surface" title={`What we did for ${w.client}`}>
         <Guide items={w.story}>
           {quote && (
             <blockquote data-fade className="night rounded-3xl p-8 md:p-12">
@@ -70,7 +70,7 @@ export default async function CaseStudyPage({ params }: Props) {
         </Guide>
       </Section>
       {gsc && (
-        <Section title="From Search Console">
+        <Section title="Results from Google Search Console">
           <StatBand items={gsc.stats} />
           <div data-unveil className="mt-6">
             <Image src={gsc.image} alt={gsc.alt} width={1365} height={575} className="h-auto w-full rounded-2xl border border-line" />
@@ -87,10 +87,10 @@ export default async function CaseStudyPage({ params }: Props) {
         )}
         </Section>
       )}
-      <Section tone="surface" title="More of our work">
+      <Section tone="surface" title="More case studies">
         <WorkCards items={more} />
       </Section>
-      <Section title="Let's do this for you">
+      <Section title="Get the same for your business">
         <FeatureGrid items={audit} cols={4} />
       </Section>
       <AuditBand />

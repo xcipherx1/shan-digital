@@ -51,21 +51,21 @@ export default async function SectorPage({ params }: Props) {
       />
       <SearchStrip terms={s.searches} />
       <Statement text={s.statement} />
-      <Section title="What you're up against">
+      <Section title={`Why ${s.kw} lose work on Google`}>
         <FeatureGrid items={s.problems} cols={s.problems.length === 4 ? 4 : 3} />
       </Section>
-      <Section tone="surface" title="How we win it">
+      <Section tone="surface" title={`How we get ${s.kw} found on Google`}>
         <Guide items={s.explainer} />
       </Section>
-      <Section title="What we'd use">
+      <Section title={`Marketing services for ${s.kw}`}>
         <RowList rows={svc.map((x) => ({ title: x.name, body: x.answer.split(". ")[0] + ".", meta: x.price, href: `/services/${x.slug}` }))} />
       </Section>
       {cases.length > 0 && (
-        <Section tone="surface" title="Our work in this sector" more={{ href: "/work", label: "All case studies" }}>
+        <Section tone="surface" title={`Case studies: ${s.kw}`} more={{ href: "/work", label: "All case studies" }}>
           <WorkCards items={cases} />
         </Section>
       )}
-      <Section title="Questions we get asked">
+      <Section title={`SEO for ${s.kw}: FAQs`}>
         <FaqList items={s.faqs} />
       </Section>
       <AuditBand />

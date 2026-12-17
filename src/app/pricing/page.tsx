@@ -32,19 +32,19 @@ export default function PricingPage() {
       <PageHero
         crumbs={[{ name: "Pricing", href: "/pricing" }]}
         query="how much does local seo cost uk"
-        title="Local SEO pricing, on the page"
+        title="Local SEO and website pricing, on the page"
         answer="A website is £1,000 + VAT. Local SEO with Google Business Profile management, backlinks, website care and a monthly blog is £299 + VAT a month. Google Ads management is £300–£800 + VAT a month. Monthly plans are rolling."
       />
-      <Section title="What it costs">
+      <Section title="Website, SEO and Google Ads prices">
         <PricingCards plans={pricing} />
       </Section>
       <Statement
         text="You shouldn't need a sales call to find out **what something costs.** Every price is here, plus VAT. Plans are rolling, and **the site and domain are yours.**"
       />
-      <Section title="Extras when you need them">
+      <Section title="Add-on services">
         <RowList rows={addOns.map((a) => ({ title: a.name, body: a.note, meta: a.price }))} />
       </Section>
-      <Section tone="surface" title="Where to start">
+      <Section tone="surface" title="Which service to start with">
         <dl className="border-t border-line">
           {start.map((x) => (
             <div key={x.if} data-fade className="grid gap-4 border-b border-line py-8 md:grid-cols-2 md:gap-12">
@@ -54,7 +54,7 @@ export default function PricingPage() {
           ))}
         </dl>
       </Section>
-      <Section title="Pricing questions">
+      <Section title="Local SEO pricing FAQs">
         <FaqList items={faqs} />
       </Section>
       <AuditBand />

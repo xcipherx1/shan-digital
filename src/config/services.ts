@@ -6,6 +6,8 @@
 export type Service = {
   slug: string;
   name: string;
+  /** The service as a searched phrase, used in the page's H2s. */
+  kw: string;
   /** What someone types to find this page; shown in the hero search bar. */
   query: string;
   /** <title> — primary keyword first. */
@@ -32,12 +34,13 @@ export type Service = {
 export const services: readonly Service[] = [
   {
     slug: "local-seo",
+    kw: "local SEO",
     query: "local seo services uk",
     name: "Local SEO",
     title: "Local SEO Services UK · Map Pack & Organic Rankings",
     description:
       "Local SEO services for UK trades and local businesses: website, on-page SEO, Google Business Profile, citations and backlinks. £299 + VAT a month, rolling.",
-    h1: "Local SEO services that get you into the map pack",
+    h1: "Local SEO services that get UK businesses into the map pack",
     answer:
       "Local SEO gets your business shown when people nearby search for what you do: in the Google map pack, on Google Maps and in the organic results underneath. We handle all of it: your website, every page's on-page SEO, your Google Business Profile, local citations and backlinks. One monthly fee, rolling.",
     price: "£299 + VAT a month",
@@ -100,12 +103,13 @@ export const services: readonly Service[] = [
   },
   {
     slug: "google-ads",
+    kw: "Google Ads management",
     query: "google ads management for small business",
     name: "Google Ads",
     title: "Google Ads Management UK · Search & Smart Campaigns",
     description:
       "Google Ads management for UK local businesses: Search and Smart campaigns, conversion tracking and weekly optimisation. £300–£800 + VAT a month.",
-    h1: "Google Ads management for local businesses",
+    h1: "Google Ads management for UK local businesses",
     answer:
       "Google Ads puts you at the top of Google today, while SEO builds for tomorrow. We set up and run Search and Smart campaigns, track every call and form, and cut the wasted searches weekly. Our fee is £300–£800 + VAT a month depending on your ad budget, and your ad spend goes straight to Google.",
     price: "£300–£800 + VAT a month",
@@ -162,12 +166,13 @@ export const services: readonly Service[] = [
   },
   {
     slug: "web-design",
+    kw: "website design",
     query: "website design for trades",
     name: "Website design",
     title: "Websites for Trades & Local Businesses · From £1,000",
     description:
       "SEO-ready websites for UK trades and local businesses. New builds and rebuilds from £1,000 + VAT, with booking systems and API integrations available.",
-    h1: "Websites built to rank and win work",
+    h1: "Website design for trades and local businesses, built to rank",
     answer:
       "We build fast, SEO-ready websites for trades and local businesses: a page for every service, set up to rank from day one and built to turn visitors into calls. A new site or a full rebuild is £1,000 + VAT. You own it outright, domain included.",
     price: "£1,000 + VAT one-off",
@@ -225,12 +230,13 @@ export const services: readonly Service[] = [
   },
   {
     slug: "google-business-profile",
+    kw: "Google Business Profile management",
     query: "google business profile management",
     name: "Google Business Profile",
     title: "Google Business Profile Management & Optimisation UK",
     description:
       "Google Business Profile optimisation and monthly management for UK local businesses: categories, services, posts, photos and reviews. Included in local SEO.",
-    h1: "Google Business Profile management",
+    h1: "Google Business Profile management and optimisation",
     answer:
       "Your Google Business Profile is what appears in the map pack and on Google Maps, and for most local businesses it brings more calls than the website. We set it up properly, optimise every field, post to it and keep reviews coming in. It's included in our £299 + VAT monthly local SEO plan.",
     price: "Included in local SEO",
@@ -288,12 +294,13 @@ export const services: readonly Service[] = [
   },
   {
     slug: "social-media",
+    kw: "social media management",
     query: "social media management for clinics",
     name: "Social media",
     title: "Social Media Management for Clinics & Local Businesses",
     description:
       "Social media management for UK clinics and local businesses: content, posting and community. £200–£1,000 + VAT a month.",
-    h1: "Social media management for local brands",
+    h1: "Social media management for clinics and local brands",
     answer:
       "For businesses that sell on trust, like aesthetics clinics, salons and personal brands, Instagram and Facebook are where customers decide. We plan, create and post your content and look after your community. £200–£1,000 + VAT a month depending on platforms and volume.",
     price: "£200–£1,000 + VAT a month",
@@ -337,11 +344,56 @@ export const services: readonly Service[] = [
     sectors: ["clinics-aesthetics"],
     work: ["wow-clinic"],
   },
+  {
+    slug: "custom-development",
+    kw: "custom web development",
+    query: "booking widget for taxi website",
+    name: "Custom development",
+    title: "Custom Web Development · Booking Widgets, Quote Forms & API Integrations",
+    description:
+      "Custom web development for small UK businesses: booking widgets, instant quote forms, API integrations and WordPress plugins. £400–£800 + VAT a project.",
+    h1: "Custom web development: booking widgets, quote forms and integrations",
+    answer:
+      "When an off-the-shelf form can't do the job, we build the piece that can: a booking widget wired into your dispatch system, an instant quote calculator, or a link between your website and the software you already run. Most projects are £400–£800 + VAT, quoted up front.",
+    price: "£400–£800 + VAT a project",
+    includes: [
+      { name: "Booking widgets", body: "Customers pick a time, a route or a job, and it lands in your system without a phone call." },
+      { name: "Instant quote forms", body: "Your pricing rules turned into a form that gives a price on the spot." },
+      { name: "API integrations", body: "Your website talking to the software you already use: dispatch, CRM, calendars, email." },
+      { name: "WordPress plugins", body: "Small, single-purpose plugins instead of a stack of paid ones that fight each other." },
+      { name: "Tracking built in", body: "Every booking and quote recorded as a conversion, so ads and SEO can learn from it." },
+      { name: "Fast and accessible", body: "Built to load quickly on a phone and work with a keyboard and screen reader." },
+    ],
+    searches: ["taxi booking widget", "instant quote form", "icabbi website integration", "online booking for trades", "wordpress custom plugin", "website api integration"],
+    statement: "Every extra phone call to book is **a customer who might not bother.** Let the website **take the job** while you're on another one.",
+    steps: [
+      { step: "Scope", time: "Day 1", body: "We map what has to happen, from the customer's first tap to the job landing in your system, and agree a fixed price." },
+      { step: "Build", time: "1–2 weeks", body: "Built and tested on a copy of your site, against your real system, not a mock-up." },
+      { step: "Launch", time: "Release day", body: "Switched on with tracking in place, and watched closely for the first bookings." },
+      { step: "Support", time: "After", body: "If your provider changes their API, we update the integration. Websites on our monthly plan get this included." },
+    ],
+    explainer: [
+      { h: "What counts as custom development", p: "Anything your website needs to do that a theme or a standard form can't: take a booking with real availability, calculate a price, or pass the job to another system. Most of our projects are one clear feature, done properly, rather than a large build." },
+      { h: "Example: Z Cars Bristol", p: "Z Cars needed customers to book a cab online without phoning the office. We built a booking widget on the iCabbi API: the customer enters pick-up, drop-off and time, and the job goes straight into dispatch." },
+      { h: "Why it helps your SEO and ads", p: "A page that takes the booking converts more of the visitors SEO and ads send it. And because each booking is tracked, Google Ads can bid towards real jobs rather than clicks." },
+      { h: "Fixed price, before we start", p: "Most projects fall between £400 and £800 + VAT. We quote a fixed price after the scoping call, so the number doesn't move once work starts." },
+    ],
+    forWho: "Taxi firms, trades and clinics who want the website to take the booking, not just the enquiry.",
+    faqs: [
+      { q: "How much does custom web development cost?", a: "Most of our projects are £400–£800 + VAT, quoted as a fixed price after a short scoping call." },
+      { q: "Can you connect my website to iCabbi or another dispatch system?", a: "Yes. We built the iCabbi booking widget for Z Cars Bristol. If your system has an API, we can usually connect to it." },
+      { q: "Do you build WordPress plugins?", a: "Yes, small single-purpose plugins that do one job well, instead of piling up paid plugins that slow the site down." },
+      { q: "Will it work on my existing website?", a: "Usually, yes. We'll check your site in the scoping call. If it can't support the feature properly, we'll say so before you spend anything." },
+      { q: "Who owns the code?", a: "You do. It's built for your site and handed over with it." },
+    ],
+    sectors: ["taxi-private-hire", "trades", "clinics-aesthetics"],
+    work: ["z-cars-bristol"],
+  },
 ];
 
 /** Old URLs from the previous site, permanently redirected. */
 export const serviceRedirects = [
   { source: "/services/website-design-development", destination: "/services/web-design" },
   { source: "/services/ui-ux-branding", destination: "/services/web-design" },
-  { source: "/services/saas-development", destination: "/services/web-design" },
+  { source: "/services/saas-development", destination: "/services/custom-development" },
 ] as const;

@@ -33,7 +33,7 @@ export default function AboutPage() {
         crumbs={[{ name: "About", href: "/about" }]}
         query="local seo agency bristol"
         cta={{ href: "/contact", label: "Get in touch" }}
-        title="A small team that does the work"
+        title="About Shan Digital, a Bristol local SEO agency"
         answer="Shan Digital Marketing is a local SEO agency in Bristol, working with businesses across the UK and the Netherlands. We build websites, run local SEO, Google Business Profiles, Google Ads and social media for trades, taxi firms, clinics and small brands."
         aside={
           <div className="grid grid-cols-2 gap-4">
@@ -62,7 +62,7 @@ export default function AboutPage() {
         <StatBand items={proof} />
       </Section>
       <VelocityText />
-      <Section title="What clients say" more={{ href: "/reviews", label: "Every review" }}>
+      <Section title="Client reviews" more={{ href: "/reviews", label: "Every review" }}>
         <ReviewGrid items={reviews.slice(0, 3)} />
       </Section>
       <AuditBand />

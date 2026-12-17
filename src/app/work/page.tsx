@@ -17,13 +17,13 @@ export default function WorkPage() {
       <PageHero
         crumbs={[{ name: "Work", href: "/work" }]}
         query="local seo case studies"
-        title="Live sites, real numbers"
+        title="Local SEO and website case studies"
         answer="Roofers, taxi firms, a plumber, a shopfitter, a clinic. Every project links to the real thing, so you can check it. Where we quote search numbers, they come straight from that site's Google Search Console. Where it's too early to have any, we say so."
       />
-      <Section tone="surface" title="Recent work">
+      <Section tone="surface" title="Client websites and campaigns">
         <WorkCards items={work} />
       </Section>
-      <Section title="Proof, with its source">
+      <Section title="Results, with the source">
         <StatBand items={proof} />
       </Section>
       <VelocityText />

@@ -235,7 +235,7 @@ export default function Home() {
         <section id="faq" className="scroll-mt-16 bg-surface py-24 md:py-36">
           <div className={`${wrap} grid gap-16 lg:grid-cols-[1fr_1.15fr] lg:gap-24`}>
             <div>
-              <h2 className={h2}>Local SEO, explained</h2>
+              <h2 className={h2}>What is local SEO, and how does it work?</h2>
               <div className="mt-12 space-y-10">
                 {guide.map((g) => (
                   <div key={g.h}>

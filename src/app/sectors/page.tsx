@@ -18,16 +18,16 @@ export default function SectorsPage() {
       <PageHero
         crumbs={[{ name: "Sectors", href: "/sectors" }]}
         query="seo agency for my trade"
-        title="Built for the trades we know"
+        title="SEO and websites for roofers, taxi firms, trades and clinics"
         answer="We work with businesses across the UK, but in a handful of sectors where we've done the work and can show it: roofing, taxi and private hire, trades, clinics and small ecommerce brands."
       />
-      <Section title="Choose your sector">
+      <Section title="Industries we work with">
         <RowList rows={sectors.map((s) => ({ title: s.name, body: s.line, meta: s.clients.join(" · "), href: `/sectors/${s.slug}` }))} />
       </Section>
       <Statement
         text="A roofer needs the phone to ring in a storm. A taxi firm needs the booking **without the call.** A clinic needs trust first. **Same Google, different job.**"
       />
-      <Section title="Work you can visit" more={{ href: "/work", label: "All case studies" }}>
+      <Section title="Live client websites" more={{ href: "/work", label: "All case studies" }}>
         <WorkCards items={work} />
       </Section>
       <VelocityText />

@@ -149,7 +149,7 @@ export default function SiteNav() {
         <div className="ml-auto flex items-stretch">
           <ThemeToggle className="w-12 shrink-0 hover:text-lime lg:w-14 xl:w-20" />
           <Link href="/#audit" className="flex items-center whitespace-nowrap bg-lime px-3.5 font-bold text-black transition-colors duration-200 hover:bg-white my-2 rounded-xl lg:mr-2 lg:rounded-2xl lg:px-6 lg:text-lg min-[1400px]:px-9 min-[1400px]:text-xl">
-            Free audit
+            Free check
           </Link>
           <button
             type="button"

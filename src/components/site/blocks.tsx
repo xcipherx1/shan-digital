@@ -43,7 +43,7 @@ export function PageHero({
   title,
   answer,
   aside,
-  cta = { href: "#audit", label: "Get your free audit" },
+  cta = { href: "#audit", label: "Check your Google visibility" },
 }: {
   crumbs: Crumb[];
   query: string;
@@ -349,8 +349,7 @@ export function AuditBand({ title = "You scrolled to number one. Your turn." }: 
         <div>
           <h2 className="font-display text-[clamp(2.75rem,7vw,6.5rem)] font-bold leading-[0.94] tracking-[-0.04em] text-balance">{title}</h2>
           <p className="mt-8 max-w-[44ch] text-xl font-medium leading-relaxed">
-            Tell us your business and the town you cover. We&apos;ll show you where you rank, who&apos;s above you and what to fix first. It&apos;s
-            free.
+            Eight taps and you&apos;ll see how easy you are to find on Google, with the fixes that matter most. No email needed for your score.
           </p>
         </div>
         <AuditForm />
